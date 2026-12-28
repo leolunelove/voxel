@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voxel / isolated playtest</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../voxel-ui.css"><link rel="stylesheet" href="../menu.css"><canvas id="game" aria-label="First person voxel mine"></canvas><main id="interface"></main><script type="module">
+if(location.hostname!=='127.0.0.1'||location.port!=='4342')throw Error('Use the isolated QA server on 127.0.0.1:4342.');
+const params=new URLSearchParams(location.search),kind=params.get('case')??'arrival';
+const {freshState}=await import('../src/game/rules.js'),{freshHunt}=await import('../src/game/hunt-rules.js'),{freshShift}=await import('../src/game/shift-rules.js'),{CHARACTER_KEYS}=await import('../src/game/character-reset.js');
+const {PRISON_SPAWN,CELL_WAKE}=await import('../src/game/foundry-layout.js');
+const presets={arrival:{mined:0},mine:{mined:0,spawn:[3,2.65,-12]},timber:{mined:20,spawn:[42,2.65,-12]},melee:{mined:60,spawn:[25,2.65,40.5]},range:{mined:120,spawn:[44.5,2.65,26]},rest:{mined:3,spawn:CELL_WAKE},dungeon:{mined:120,spawn:[7,2.65,16]}};
+const preset=presets[kind];if(!preset)throw Error('Unknown fixture');
+if(params.get('fresh')==='1'){
+ for(const key of CHARACTER_KEYS)localStorage.removeItem(key);localStorage.removeItem('voxel-reset-request');
+ const work={...freshState(),mined:preset.mined,money:kind==='arrival'?0:6000},hunt=freshHunt();
+ if(kind==='dungeon')Object.assign(hunt,{xp:1080,archeryXP:1080,dungeonXP:1920,sword:3,bow:3,shield:3});
+ localStorage.setItem('deepwell-save',JSON.stringify(work));localStorage.setItem('voxel-hunt',JSON.stringify(hunt));localStorage.setItem('voxel-intake',JSON.stringify({version:3,stage:kind==='arrival'?0:5}));
+ if(kind==='rest'){const shift=freshShift([12,0,0,0,0]);shift.elapsed=600;shift.stamina=8;shift.earnings=36;shift.resources[0]=18;localStorage.setItem('voxel-shift',JSON.stringify(shift));}
+ params.delete('fresh');params.set('qa','1');history.replaceState(null,'','?'+params);
+}
+if(preset.spawn)PRISON_SPAWN.splice(0,3,...preset.spawn);
+await import('../src/main.js');
+if(kind==='dungeon'){
+ const toolbar=document.createElement('nav');toolbar.style.cssText='position:fixed;bottom:5px;left:10px;z-index:300;display:flex;gap:6px';
+ for(const [i,name] of ['Scavenger','Lockdown','Blacksite'].entries()){const b=document.createElement('button');b.textContent='Start '+name+' dungeon';b.onclick=()=>window.dispatchEvent(new CustomEvent('voxel-qa-dungeon',{detail:{difficulty:i}}));toolbar.append(b);}document.body.append(toolbar);
+}
+
+</script></html>

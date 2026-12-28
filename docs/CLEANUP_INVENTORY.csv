@@ -1,0 +1,305 @@
+path_removed,bytes_before,reason
+.DS_Store,8196,Finder metadata or obsolete alternate-hosting configuration
+.openai/hosting.json,106,Finder metadata or obsolete alternate-hosting configuration
+Voxel-web-build-31.zip,461266,Superseded release export or QA capture; textual notes consolidated
+Voxel-web-build-36.zip,466123,Superseded release export or QA capture; textual notes consolidated
+Voxel-web-build-56.zip,497529,Superseded release export or QA capture; textual notes consolidated
+art-direction/01-sunbleached-yard.png,2642751,Approved sources retained under design; rejected directions and old captures removed
+art-direction/02-iron-and-ember.png,2494335,Approved sources retained under design; rejected directions and old captures removed
+art-direction/03-overgrown-keep.png,2495697,Approved sources retained under design; rejected directions and old captures removed
+art-direction/achievable/01-sunbleached-yard.png,1466966,Approved sources retained under design; rejected directions and old captures removed
+art-direction/achievable/02-iron-and-ember.png,1510925,Approved sources retained under design; rejected directions and old captures removed
+art-direction/achievable/03-overgrown-keep.png,1536565,Approved sources retained under design; rejected directions and old captures removed
+art-direction/audit-first-shift.jpg,54166,Approved sources retained under design; rejected directions and old captures removed
+art-direction/build83-live.png,35800,Approved sources retained under design; rejected directions and old captures removed
+art-direction/build84-courtyard.png,72328,Approved sources retained under design; rejected directions and old captures removed
+art-direction/build84-menu.png,54276,Approved sources retained under design; rejected directions and old captures removed
+art-direction/build84-mine.png,77340,Approved sources retained under design; rejected directions and old captures removed
+art-direction/build85-menu.png,61096,Approved sources retained under design; rejected directions and old captures removed
+art-direction/build87-melee-contact.jpg,87411,Approved sources retained under design; rejected directions and old captures removed
+art-direction/build88-arrow-contact.jpg,98243,Approved sources retained under design; rejected directions and old captures removed
+art-direction/build88-bow.jpg,102921,Approved sources retained under design; rejected directions and old captures removed
+art-direction/build89-range.jpg,106725,Approved sources retained under design; rejected directions and old captures removed
+art-direction/build90-live.jpg,60034,Approved sources retained under design; rejected directions and old captures removed
+art-direction/build91-reception.jpg,72758,Approved sources retained under design; rejected directions and old captures removed
+art-direction/build92-doors-guide.png,64125,Approved sources retained under design; rejected directions and old captures removed
+art-direction/logo-options/01-foundry-wordmark.png,1254249,Approved sources retained under design; rejected directions and old captures removed
+art-direction/logo-options/02-block-07-insignia.png,1243068,Approved sources retained under design; rejected directions and old captures removed
+art-direction/logo-options/03-broken-bar.png,1211349,Approved sources retained under design; rejected directions and old captures removed
+art-direction/voxel-wordmark-master.png,1056169,Approved sources retained under design; rejected directions and old captures removed
+art-direction/voxel-x-master.png,1292587,Approved sources retained under design; rejected directions and old captures removed
+assets/voxel-pixel.ttf,30776,Identical font tables compressed as WOFF; editable generator retained
+dist/.nojekyll,0,Regenerable build output; tested then removed locally
+dist/CNAME,18,Regenerable build output; tested then removed locally
+dist/assets/brand/voxel-wordmark.webp,46644,Regenerable build output; tested then removed locally
+dist/assets/brand/voxel-x.webp,9024,Regenerable build output; tested then removed locally
+dist/assets/voxel-pixel.ttf,30776,Regenerable build output; tested then removed locally
+dist/index.html,810,Regenerable build output; tested then removed locally
+dist/menu.css,5972,Regenerable build output; tested then removed locally
+dist/release.json,15655,Regenerable build output; tested then removed locally
+dist/src/engine/architecture-surfaces.js,7031,Regenerable build output; tested then removed locally
+dist/src/engine/audio.js,6769,Regenerable build output; tested then removed locally
+dist/src/engine/block-fracture.js,4676,Regenerable build output; tested then removed locally
+dist/src/engine/bow-motion.js,2147,Regenerable build output; tested then removed locally
+dist/src/engine/bow-space.js,1901,Regenerable build output; tested then removed locally
+dist/src/engine/camera-handoff.js,957,Regenerable build output; tested then removed locally
+dist/src/engine/daylight.js,3098,Regenerable build output; tested then removed locally
+dist/src/engine/feedback.js,12591,Regenerable build output; tested then removed locally
+dist/src/engine/fracture-pattern.js,2273,Regenerable build output; tested then removed locally
+dist/src/engine/impact-sound.js,1334,Regenerable build output; tested then removed locally
+dist/src/engine/input.js,1915,Regenerable build output; tested then removed locally
+dist/src/engine/melee-contact.js,633,Regenerable build output; tested then removed locally
+dist/src/engine/pickaxe.js,12786,Regenerable build output; tested then removed locally
+dist/src/engine/prison-doors.js,2379,Regenerable build output; tested then removed locally
+dist/src/engine/render-quality.js,1667,Regenerable build output; tested then removed locally
+dist/src/engine/shield.js,855,Regenerable build output; tested then removed locally
+dist/src/engine/static-batch.js,1368,Regenerable build output; tested then removed locally
+dist/src/engine/surface-textures.js,2862,Regenerable build output; tested then removed locally
+dist/src/engine/walking-guide.js,2435,Regenerable build output; tested then removed locally
+dist/src/game/archery.js,8344,Regenerable build output; tested then removed locally
+dist/src/game/arrival-campus.js,7919,Regenerable build output; tested then removed locally
+dist/src/game/arrival-layout.js,522,Regenerable build output; tested then removed locally
+dist/src/game/arrow-impact.js,888,Regenerable build output; tested then removed locally
+dist/src/game/bow-rules.js,348,Regenerable build output; tested then removed locally
+dist/src/game/camp-rules.js,3025,Regenerable build output; tested then removed locally
+dist/src/game/camp.js,23137,Regenerable build output; tested then removed locally
+dist/src/game/campus.js,13751,Regenerable build output; tested then removed locally
+dist/src/game/cell.js,2063,Regenerable build output; tested then removed locally
+dist/src/game/character-reset.js,680,Regenerable build output; tested then removed locally
+dist/src/game/combat-loot.js,1834,Regenerable build output; tested then removed locally
+dist/src/game/conservatory-layout.js,737,Regenerable build output; tested then removed locally
+dist/src/game/conservatory.js,6068,Regenerable build output; tested then removed locally
+dist/src/game/containment-detail.js,3308,Regenerable build output; tested then removed locally
+dist/src/game/door-rules.js,556,Regenerable build output; tested then removed locally
+dist/src/game/dungeon-character.js,7978,Regenerable build output; tested then removed locally
+dist/src/game/dungeon-rules.js,2006,Regenerable build output; tested then removed locally
+dist/src/game/dungeon.js,3423,Regenerable build output; tested then removed locally
+dist/src/game/embedded-arrows.js,2112,Regenerable build output; tested then removed locally
+dist/src/game/environment.js,8716,Regenerable build output; tested then removed locally
+dist/src/game/foundry-arrival.js,2079,Regenerable build output; tested then removed locally
+dist/src/game/foundry-containment.js,2606,Regenerable build output; tested then removed locally
+dist/src/game/foundry-layout.js,2444,Regenerable build output; tested then removed locally
+dist/src/game/foundry-prison.js,3510,Regenerable build output; tested then removed locally
+dist/src/game/foundry-range-layout.js,1096,Regenerable build output; tested then removed locally
+dist/src/game/foundry-range.js,3673,Regenerable build output; tested then removed locally
+dist/src/game/foundry-timber-layout.js,744,Regenerable build output; tested then removed locally
+dist/src/game/foundry-timber.js,3232,Regenerable build output; tested then removed locally
+dist/src/game/foundry-world.js,5802,Regenerable build output; tested then removed locally
+dist/src/game/hunt-rules.js,1899,Regenerable build output; tested then removed locally
+dist/src/game/hunt.js,9403,Regenerable build output; tested then removed locally
+dist/src/game/intake-rules.js,1264,Regenerable build output; tested then removed locally
+dist/src/game/iron-ember.js,5872,Regenerable build output; tested then removed locally
+dist/src/game/layouts.js,1823,Regenerable build output; tested then removed locally
+dist/src/game/melee-impact.js,763,Regenerable build output; tested then removed locally
+dist/src/game/mine-refill.js,623,Regenerable build output; tested then removed locally
+dist/src/game/monster-look.js,2912,Regenerable build output; tested then removed locally
+dist/src/game/pickups.js,1795,Regenerable build output; tested then removed locally
+dist/src/game/player.js,3762,Regenerable build output; tested then removed locally
+dist/src/game/prison-arrival.js,15630,Regenerable build output; tested then removed locally
+dist/src/game/rest-flow.js,732,Regenerable build output; tested then removed locally
+dist/src/game/rules.js,6227,Regenerable build output; tested then removed locally
+dist/src/game/shield-rules.js,1981,Regenerable build output; tested then removed locally
+dist/src/game/shift-rules.js,2379,Regenerable build output; tested then removed locally
+dist/src/game/skill-rooms.js,2790,Regenerable build output; tested then removed locally
+dist/src/game/skills.js,1504,Regenerable build output; tested then removed locally
+dist/src/game/strict-layout.js,2395,Regenerable build output; tested then removed locally
+dist/src/game/strict-prison.js,14166,Regenerable build output; tested then removed locally
+dist/src/game/timber-detail.js,4172,Regenerable build output; tested then removed locally
+dist/src/game/training-layout.js,1534,Regenerable build output; tested then removed locally
+dist/src/game/training-rooms.js,7062,Regenerable build output; tested then removed locally
+dist/src/game/training-wings.js,6616,Regenerable build output; tested then removed locally
+dist/src/game/underblock-entry-rules.js,545,Regenerable build output; tested then removed locally
+dist/src/game/underblock-entry.js,3440,Regenerable build output; tested then removed locally
+dist/src/game/warden.js,2331,Regenerable build output; tested then removed locally
+dist/src/game/weapons.js,1618,Regenerable build output; tested then removed locally
+dist/src/game/work-court.js,7099,Regenerable build output; tested then removed locally
+dist/src/game/work-route.js,5723,Regenerable build output; tested then removed locally
+dist/src/game/workyard-character.js,4881,Regenerable build output; tested then removed locally
+dist/src/game/world.js,3046,Regenerable build output; tested then removed locally
+dist/src/game/yard-character.js,8277,Regenerable build output; tested then removed locally
+dist/src/main.js,49858,Regenerable build output; tested then removed locally
+dist/src/ui/character-reset.js,1601,Regenerable build output; tested then removed locally
+dist/src/ui/dom.js,266,Regenerable build output; tested then removed locally
+dist/src/ui/hud.js,24991,Regenerable build output; tested then removed locally
+dist/src/ui/intake-experience.js,1328,Regenerable build output; tested then removed locally
+dist/src/ui/shift.js,1746,Regenerable build output; tested then removed locally
+dist/src/ui/skills.js,2551,Regenerable build output; tested then removed locally
+dist/style.css,28015,Regenerable build output; tested then removed locally
+dist/vendor/LICENSE-three.txt,1081,Regenerable build output; tested then removed locally
+dist/vendor/three.core.js,1403455,Regenerable build output; tested then removed locally
+dist/vendor/three.module.js,603113,Regenerable build output; tested then removed locally
+dist/voxel-ui.css,62192,Regenerable build output; tested then removed locally
+docs/BUILD_58.md,814,Historical notes consolidated under docs/history/development.md
+docs/BUILD_59.md,672,Historical notes consolidated under docs/history/development.md
+docs/BUILD_60.md,803,Historical notes consolidated under docs/history/development.md
+docs/BUILD_61.md,921,Historical notes consolidated under docs/history/development.md
+docs/BUILD_62.md,1261,Historical notes consolidated under docs/history/development.md
+docs/BUILD_63.md,1616,Historical notes consolidated under docs/history/development.md
+docs/BUILD_64.md,1083,Historical notes consolidated under docs/history/development.md
+docs/BUILD_65.md,1337,Historical notes consolidated under docs/history/development.md
+docs/BUILD_66.md,1051,Historical notes consolidated under docs/history/development.md
+docs/BUILD_83.md,1674,Historical notes consolidated under docs/history/development.md
+docs/BUILD_84.md,2139,Historical notes consolidated under docs/history/development.md
+docs/BUILD_85.md,1786,Historical notes consolidated under docs/history/development.md
+docs/BUILD_86.md,1551,Historical notes consolidated under docs/history/development.md
+docs/BUILD_87.md,3846,Historical notes consolidated under docs/history/development.md
+docs/BUILD_88.md,2349,Historical notes consolidated under docs/history/development.md
+docs/BUILD_89.md,2430,Historical notes consolidated under docs/history/development.md
+docs/BUILD_90.md,2937,Historical notes consolidated under docs/history/development.md
+docs/BUILD_91.md,2664,Historical notes consolidated under docs/history/development.md
+docs/BUILD_92.md,2688,Historical notes consolidated under docs/history/development.md
+docs/BUILD_HISTORY.md,14242,Historical notes consolidated under docs/history/development.md
+docs/COMPACT_YARD.md,4350,Historical notes consolidated under docs/history/development.md
+docs/CONNECTED_PRISON.md,1874,Historical notes consolidated under docs/history/development.md
+docs/ENVIRONMENTS_AND_CONTACT.md,4229,Historical notes consolidated under docs/history/development.md
+docs/FIRST_15_MINUTES_AUDIT_2026-11-23.md,7443,Historical notes consolidated under docs/history/development.md
+docs/MENU_BUILD_16.md,1550,Historical notes consolidated under docs/history/development.md
+previews/arrival/README.md,1128,Arrival prototype already integrated; current workbench replaces duplicate preview
+previews/arrival/arrival.test.mjs,1839,Arrival prototype already integrated; current workbench replaces duplicate preview
+previews/arrival/audio.js,1737,Arrival prototype already integrated; current workbench replaces duplicate preview
+previews/arrival/bus-start.png,49565,Arrival prototype already integrated; current workbench replaces duplicate preview
+previews/arrival/index.html,2309,Arrival prototype already integrated; current workbench replaces duplicate preview
+previews/arrival/layout.js,522,Arrival prototype already integrated; current workbench replaces duplicate preview
+previews/arrival/reception-preview.png,73914,Arrival prototype already integrated; current workbench replaces duplicate preview
+previews/arrival/scene.css,5168,Arrival prototype already integrated; current workbench replaces duplicate preview
+previews/arrival/scene.js,5737,Arrival prototype already integrated; current workbench replaces duplicate preview
+previews/arrival/world.js,68,Arrival prototype already integrated; current workbench replaces duplicate preview
+releases/Voxel-GitHub-ready.zip,564999,Superseded release export or QA capture; textual notes consolidated
+releases/Voxel-web-build-57.zip,490252,Superseded release export or QA capture; textual notes consolidated
+releases/bow-72-poses.png,37349,Superseded release export or QA capture; textual notes consolidated
+releases/github-pages-status.png,49070,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-59-exercise-yard.png,89595,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-59-timber-yard.png,118058,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-60-stairwell.png,86650,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-61-forge.png,90918,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-62-bow.png,89465,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-63-cellblock.png,98215,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-63-iron-ember.png,88268,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-64-live-lighting.png,74138,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-64-night.png,67442,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-65-centered-menu.png,52255,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-65-game-menu.png,47693,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-65-menu-drift.png,51841,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-66-open-courtyard.png,91083,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-67-tool-pose.png,91498,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-68-contact-study.png,40861,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-68-live-tool.png,92588,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-68-notes.md,1025,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-69-block-fracture.png,30304,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-69-live-collection.png,87698,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-69-notes.md,1250,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-70-live-mine-room.png,112030,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-70-live-tree-clear.png,81369,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-70-mine-room.png,132701,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-70-notes.md,1482,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-71-iron-hall-night.png,65317,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-71-live-iron-hall-entry.png,84974,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-71-live-long-room.png,105044,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-71-long-room-night.png,80823,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-71-notes.md,1604,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-72-live-bow.png,106740,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-72-notes.md,2195,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-73-arrow-contact.png,27050,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-73-live-contact.png,100243,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-73-notes.md,3499,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-73-performance-adaptive.png,104361,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-73-performance-after.png,109091,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-73-performance-before.png,148600,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-73-timber.png,97920,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-74-cell-day.png,59119,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-74-courtyard-night.png,85289,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-74-live-courtyard.png,101655,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-74-mine-entrance.png,89193,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-74-notes.md,2397,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-74-performance-off.png,97373,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-74-performance-on.png,105090,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-74-props-night.png,67989,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-75-checkpoint.png,68464,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-75-live-conservatory.png,84504,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-75-map-overview.png,44953,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-75-notes.md,1625,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-75-nursery-before-log-batching.png,98677,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-75-nursery-performance.png,98655,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-76-archery-performance.png,93223,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-76-iron-hall-night.png,88919,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-76-live-iron-hall.png,117077,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-76-live-long-room.png,112117,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-76-locked-containment.png,64662,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-76-long-room.png,116715,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-76-notes.md,2451,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-78-arrival.png,69248,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-78-campus-overview.png,41419,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-78-cell.png,59951,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-78-cellblock.png,52767,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-78-live-arrival.png,70980,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-78-notes.md,1145,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-78-yard-performance.png,74670,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-79-live-timber.png,91426,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-79-notes.md,647,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-79-timber-court.png,93202,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-81-live-cell07.png,66927,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-81-notes.md,1750,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-81-replacement-overview.png,37290,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-81-terraces.png,82879,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-82-arrival.png,51438,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-82-live-opening.png,71015,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-82-notes.md,1693,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-82-sawworks.png,72052,Superseded release export or QA capture; textual notes consolidated
+releases/voxel-build-58-cellblock.png,115699,Superseded release export or QA capture; textual notes consolidated
+src/game/arrival-rules.js,1102,Superseded map module; outside retained runtime/test/development reference closure
+src/game/camp.js,23137,Superseded map module; outside retained runtime/test/development reference closure
+src/game/campus.js,13751,Superseded map module; outside retained runtime/test/development reference closure
+src/game/cell.js,2063,Superseded map module; outside retained runtime/test/development reference closure
+src/game/conservatory-layout.js,737,Superseded map module; outside retained runtime/test/development reference closure
+src/game/conservatory.js,6068,Superseded map module; outside retained runtime/test/development reference closure
+src/game/containment-detail.js,3308,Superseded map module; outside retained runtime/test/development reference closure
+src/game/environment.js,8716,Superseded map module; outside retained runtime/test/development reference closure
+src/game/intake-rules.js,1264,Superseded map module; outside retained runtime/test/development reference closure
+src/game/iron-ember.js,5872,Superseded map module; outside retained runtime/test/development reference closure
+src/game/layouts.js,1823,Superseded map module; outside retained runtime/test/development reference closure
+src/game/prison-detail.js,9447,Superseded map module; outside retained runtime/test/development reference closure
+src/game/prison-layout.js,1003,Superseded map module; outside retained runtime/test/development reference closure
+src/game/prison.js,13306,Superseded map module; outside retained runtime/test/development reference closure
+src/game/skill-rooms.js,2790,Superseded map module; outside retained runtime/test/development reference closure
+src/game/strict-layout.js,2395,Superseded map module; outside retained runtime/test/development reference closure
+src/game/strict-prison.js,14166,Superseded map module; outside retained runtime/test/development reference closure
+src/game/strict-world.js,2690,Superseded map module; outside retained runtime/test/development reference closure
+src/game/timber-detail.js,4172,Superseded map module; outside retained runtime/test/development reference closure
+src/game/training-rooms.js,7062,Superseded map module; outside retained runtime/test/development reference closure
+src/game/training-wings.js,6616,Superseded map module; outside retained runtime/test/development reference closure
+src/game/underblock-entry.js,3440,Superseded map module; outside retained runtime/test/development reference closure
+src/game/workyard-character.js,4881,Superseded map module; outside retained runtime/test/development reference closure
+src/game/world.js,3046,Superseded map module; outside retained runtime/test/development reference closure
+src/game/yard-character.js,8277,Superseded map module; outside retained runtime/test/development reference closure
+tests/architecture-preview.html,3686,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/bow-checkpoint.html,834,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/bow-preview.html,2238,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/camp-preview.html,1639,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/camp.test.js,13711,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/campus-preview.html,3288,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/campus.test.js,5162,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/conservatory-preview.html,3881,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/conservatory.test.js,5553,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/environment-preview.html,2555,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/forest-playtest.html,907,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/fracture-preview.html,2909,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/impact-preview.html,3831,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/masterplan-preview.html,9979,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/melee-checkpoint.html,841,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/melee-playtest.html,901,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/mines.test.js,3542,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/monster-impact-preview.html,3543,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/navigation-checkpoint.html,1431,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/new-prison-preview.html,3441,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/performance-preview.html,3512,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/prison.test.js,4445,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/range-checkpoint.html,851,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/reception-checkpoint.html,723,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/strict-prison-preview.html,3849,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/strict-prison.test.js,6409,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/tool-preview.html,2074,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/training-preview.html,2288,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/training-wings-preview.html,4205,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/training-wings.test.js,4955,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/underblock-entry.test.js,2596,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench
+tests/visual/daylight.html,1548,Obsolete map suite or one-off checkpoint; useful mechanics ported to current suites/workbench

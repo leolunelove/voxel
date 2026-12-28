@@ -1,8 +1,8 @@
-import {swordDamage} from '../game/hunt-rules.js?v=92';
-import {SWORDS,BOWS} from '../game/weapons.js?v=92';
-import {toolIcon} from '../engine/pickaxe.js?v=92';
-import {PICKS,BLOCKS,bagCount,bagValue,capacity,bagCost} from '../game/rules.js?v=92';
-import {MINE_STAGES,FOREST_STAGES,AXES,campLevel,LEVEL_TWO,pickRequirement} from '../game/camp-rules.js?v=92';
+import {swordDamage} from '../game/hunt-rules.js';
+import {SWORDS,BOWS} from '../game/weapons.js';
+import {toolIcon} from '../engine/pickaxe.js';
+import {PICKS,BLOCKS,bagCount,bagValue,capacity,bagCost} from '../game/rules.js';
+import {MINE_STAGES,FOREST_STAGES,AXES,campLevel,pickRequirement} from '../game/camp-rules.js';
 
 const brandRoot=new URL('../../assets/brand/',import.meta.url).href;
 const fmt=n=>n.toLocaleString();

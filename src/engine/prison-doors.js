@@ -1,5 +1,5 @@
 import * as T from '../../vendor/three.module.js';
-import {tickDoor} from '../game/door-rules.js?v=92';
+import {tickDoor} from '../game/door-rules.js';
 // Hinged leaves remain dynamic through every scenery batching pass.
 export function buildPrisonDoor(world,art,{id,x,z,width,height,bottom=1,axis='x',double=false,stage=0}){
  world.doorRoot??=new T.Group();if(!world.doorRoot.parent)world.scene.add(world.doorRoot);

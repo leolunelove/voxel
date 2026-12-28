@@ -1,8 +1,8 @@
-import {intakeInteraction} from './foundry-arrival.js?v=92';
-import {arrivalRoute} from './foundry-layout.js?v=92';
-import {containmentInside} from './foundry-layout.js?v=92';
-import {rangeInside} from './foundry-range-layout.js?v=92';
-import {timberInside} from './foundry-timber-layout.js?v=92';
+import {intakeInteraction} from './foundry-arrival.js';
+import {arrivalRoute} from './foundry-layout.js';
+import {containmentInside} from './foundry-layout.js';
+import {rangeInside} from './foundry-range-layout.js';
+import {timberInside} from './foundry-timber-layout.js';
 // Ordered, physical portals. Project onto the nearest segment so passing a doorway
 // advances the route even when the player is off-centre or overshoots a turn.
 export function followRoute(p,points){

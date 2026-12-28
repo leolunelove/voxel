@@ -1,13 +1,13 @@
-import {MELEE} from './rules.js?v=92';
-import {meleeImpact,deathPose} from './melee-impact.js?v=92';
-import {ATTACK_OFFSET} from './training-layout.js?v=92';
-import {arrowImpact,impactRecoil,pushDistance} from './arrow-impact.js?v=92';
+import {MELEE} from './rules.js';
+import {meleeImpact,deathPose} from './melee-impact.js';
+
+import {arrowImpact,impactRecoil,pushDistance} from './arrow-impact.js';
 import * as T from '../../vendor/three.module.js';
-import {MONSTERS,swordDamage,reward,hurt,inHunt,MAX_HP} from './hunt-rules.js?v=92';
-import {dressWarden,animateWarden} from './warden.js?v=92';
-import {clearArrows,updateArrows} from './embedded-arrows.js?v=92';
-import {dressMonster,animateMonster} from './monster-look.js?v=92';
-import {CombatLoot} from './combat-loot.js?v=92';
+import {MONSTERS,swordDamage,reward,hurt,inHunt,MAX_HP} from './hunt-rules.js';
+import {dressWarden,animateWarden} from './warden.js';
+import {clearArrows,updateArrows} from './embedded-arrows.js';
+import {dressMonster,animateMonster} from './monster-look.js';
+import {CombatLoot} from './combat-loot.js';
 export class Hunt{
  constructor(scene,state,options={}){this.loot=new CombatLoot(scene);this.options=options;this.bounds=options.bounds??[-1.5,13.5,34,46];this.state=state;this.enemies=[];this.targets=[];this.inside=false;this.damageFlash=0;
   for(const [i,x,z,type]of (options.spawns??[[0,2,39,0],[1,10,40,0],[2,6,44,1]])){

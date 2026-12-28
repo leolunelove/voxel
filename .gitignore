@@ -1,10 +1,21 @@
+# Reproducible release output, dependency/cache directories and diagnostics
 dist/
-voxel-release.tar.gz
-.DS_Store
-Voxel-web-build-*.zip
 node_modules/
+coverage/
+.cache/
+__pycache__/
+*.py[cod]
 *.log
+.DS_Store
+.AppleDouble/
+# Generated exports and superseded deployment tools
+releases/
+*.zip
+*.tar
+*.tar.gz
+.sites-checkout*/
+.openai/
+# Local credentials and machine settings
 .env
 .env.*
-.sites-checkout*/
-releases/
+!.env.example

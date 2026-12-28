@@ -52,5 +52,26 @@ for key in keys:
  if key=='head':head_offset=offset
  body+=pad(data);offset+=len(pad(data))
 font=bytearray(directory+body);font[head_offset+8:head_offset+12]=u32(0xb1b0afba-checksum(bytes(font)))
-out=Path(__file__).resolve().parents[1]/'assets'/'voxel-pixel.ttf';out.parent.mkdir(exist_ok=True);out.write_bytes(font)
-print(out.name,len(font),'bytes',num,'glyphs')
+# Lossless WOFF 1.0 wrapping; every original sfnt table is retained unchanged.
+# https://www.w3.org/TR/WOFF/
+import zlib, argparse
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--ttf',type=Path,help='Optional editable TrueType export path')
+args=parser.parse_args()
+records=[];payload=b'';woff_offset=44+20*n
+for i in range(n):
+ tag,total,start,length=st.unpack_from('>4sIII',font,12+16*i)
+ data=bytes(font[start:start+length]);packed=zlib.compress(data,9)
+ if len(packed)>=length:packed=data
+ records.append(st.pack('>4sIIII',tag,woff_offset,len(packed),length,total))
+ payload+=pad(packed);woff_offset+=len(pad(packed))
+header=st.pack('>4sIIHHIHHIIIII',b'wOFF',0x10000,woff_offset,n,0,len(font),1,0,0,0,0,0,0)
+woff=header+b''.join(records)+payload
+for i in range(n):
+ tag,start,size,length,total=st.unpack_from('>4sIIII',woff,44+20*i)
+ actual=woff[start:start+size];actual=zlib.decompress(actual) if size<length else actual
+ _,_,original,length=st.unpack_from('>4sIII',font,12+16*i)
+ assert actual==font[original:original+length]
+out=Path(__file__).resolve().parents[1]/'assets'/'voxel-pixel.woff';out.parent.mkdir(exist_ok=True);out.write_bytes(woff)
+if args.ttf:args.ttf.write_bytes(font)
+print(out.name,len(woff),'bytes',num,'glyphs; identical font tables')

@@ -1,4 +1,4 @@
-import {PRISON_DOORS} from './rules.js?v=92';
+import {PRISON_DOORS} from './rules.js';
 // Hysteresis keeps a door open while someone passes or pauses in its threshold.
 export function tickDoor(state,dt,distance,allowed=true,reduced=false){
  const wasOpen=state.open;

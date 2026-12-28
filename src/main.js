@@ -1,53 +1,54 @@
-import {WalkingGuide} from './engine/walking-guide.js?v=92';
-import {swordContact} from './engine/melee-contact.js?v=92';
-import {MINING_STRIKE,WOOD_STRIKE} from './game/rules.js?v=92';
-import {workRoute,routeHint} from './game/work-route.js?v=92';
-import {CameraHandoff} from './engine/camera-handoff.js?v=92';
-import {createIntakeExperience} from './ui/intake-experience.js?v=92';
-import {toolIcon} from './engine/pickaxe.js?v=92';
-import {consumeCharacterReset} from './game/character-reset.js?v=92';
-import {mountCharacterReset} from './ui/character-reset.js?v=92';
+import {WalkingGuide} from './engine/walking-guide.js';
+import {swordContact} from './engine/melee-contact.js';
+import {MINING_STRIKE,WOOD_STRIKE} from './game/rules.js';
+import {workRoute,routeHint} from './game/work-route.js';
+import {CameraHandoff} from './engine/camera-handoff.js';
+import {createIntakeExperience} from './ui/intake-experience.js';
+import {toolIcon} from './engine/pickaxe.js';
+import {consumeCharacterReset} from './game/character-reset.js';
+import {mountCharacterReset} from './ui/character-reset.js';
 try{consumeCharacterReset(localStorage);}catch{}
-import {SEARCH,CELL_CHECK} from './game/foundry-arrival.js?v=92';
-import {CELL_WAKE,atBed,atPayOffice,inIntake,HUNT_OPTIONS,RANGE_OFFSET,inHunt,inRange,atDungeonGate,prisonDepth as entryDepth,trainingGateNear,LABOUR_WINGS as TRAINING_WINGS} from './game/foundry-layout.js?v=92';
-import {loadIntake,advanceIntake,intakeInteraction,intakeNear,intakeInstruction,INTAKE_SPAWNS,CHECKIN,TOOL_ISSUE} from './game/foundry-arrival.js?v=92';
-import {trainingAccess} from './game/training-layout.js?v=92';
-import {timberGateNear as atConservatoryGate} from './game/foundry-timber-layout.js?v=92';
-import {LightBudget,RenderQuality} from './engine/render-quality.js?v=92';
+
+import {CELL_WAKE,atBed,atPayOffice,HUNT_OPTIONS,RANGE_OFFSET,inHunt,inRange,atDungeonGate,prisonDepth as entryDepth,trainingGateNear} from './game/foundry-layout.js';
+import {loadIntake,advanceIntake,intakeInteraction,intakeInstruction,INTAKE_SPAWNS} from './game/foundry-arrival.js';
+import {trainingAccess} from './game/training-layout.js';
+import {timberGateNear as atConservatoryGate} from './game/foundry-timber-layout.js';
+import {LightBudget,RenderQuality} from './engine/render-quality.js';
 import * as T from '../vendor/three.module.js';
 
 const entryFogColor=new T.Color(0x263e38);
-import {Input} from './engine/input.js?v=92';
-import {Audio} from './engine/audio.js?v=92';
-import {Feedback} from './engine/feedback.js?v=92';
-import {FoundryWorld as CampWorld} from './game/foundry-world.js?v=92';
-import {campLevel,LEVEL_TWO,AXES,treeYield,treeLogYield,expandPlot,forgePick,upgradeAxe,MINE_STAGES} from './game/camp-rules.js?v=92';
-import {Player} from './game/player.js?v=92';
-import {BLOCKS,PICKS,dropCount,Mining,freshState,validateSave,bagCount,capacity,sell,upgradeBag} from './game/rules.js?v=92';
-import {Pickups} from './game/pickups.js?v=92';
-import {HUD} from './ui/hud.js?v=92';
+import {Input} from './engine/input.js';
+import {Audio} from './engine/audio.js';
+import {Feedback} from './engine/feedback.js';
+import {FoundryWorld} from './game/foundry-world.js';
+import {campLevel,AXES,treeYield,treeLogYield,expandPlot,forgePick,upgradeAxe,MINE_STAGES} from './game/camp-rules.js';
+import {Player} from './game/player.js';
+import {BLOCKS,PICKS,dropCount,Mining,freshState,validateSave,bagCount,capacity,sell,upgradeBag} from './game/rules.js';
+import {Pickups} from './game/pickups.js';
+import {HUD} from './ui/hud.js';
 
-import {Hunt} from './game/hunt.js?v=92';
-import {freshHunt,loadHunt,bank,retreat,attackLevel,swordDamage,MONSTERS,MAX_HP,hurt} from './game/hunt-rules.js?v=92';
+import {Hunt} from './game/hunt.js';
+import {freshHunt,loadHunt,bank,retreat,attackLevel,swordDamage,MAX_HP,hurt} from './game/hunt-rules.js';
 
-import {Archery} from './game/archery.js?v=92';
-import {Dungeon} from './game/dungeon.js?v=92';
-import {skillLevel,finishDungeon,DIFFICULTIES} from './game/dungeon-rules.js?v=92';
+import {Archery} from './game/archery.js';
+import {Dungeon} from './game/dungeon.js';
+import {skillLevel,finishDungeon,DIFFICULTIES} from './game/dungeon-rules.js';
 
-import {SkillBook} from './ui/skills.js?v=92';
+import {SkillBook} from './ui/skills.js';
 
-import {SWORDS,BOWS,forgeWeapon,weaponReason} from './game/weapons.js?v=92';
+import {SWORDS,BOWS,forgeWeapon,weaponReason} from './game/weapons.js';
 
-import {SHIELDS,freshGuard,tickGuard,defend,forgeShield,shieldReason} from './game/shield-rules.js?v=92';
-import {skillLedger} from './game/skills.js?v=92';
-import {freshShift,loadShift,tickShift,fatigue,shiftClock,closeShift,loadSummary} from './game/shift-rules.js?v=92';
+import {SHIELDS,freshGuard,tickGuard,defend,forgeShield,shieldReason} from './game/shield-rules.js';
+import {skillLedger} from './game/skills.js';
+import {freshShift,loadShift,tickShift,fatigue,shiftClock,closeShift,loadSummary} from './game/shift-rules.js';
 
-import {ShiftUI} from './ui/shift.js?v=92';
-import {RestFlow} from './game/rest-flow.js?v=92';
-import {Daylight} from './engine/daylight.js?v=92';
-import {updateHTML} from './ui/dom.js?v=92';
+import {ShiftUI} from './ui/shift.js';
+import {RestFlow} from './game/rest-flow.js';
+import {Daylight} from './engine/daylight.js';
+import {updateHTML} from './ui/dom.js';
 document.body.classList.add('new-prison','timber-commissioned');
-const qaPosition=new URLSearchParams(location.search).has('qa')?document.body.appendChild(document.createElement('output')):null;if(qaPosition){qaPosition.style.cssText='position:fixed;top:0;left:40%;z-index:200;background:#222;color:#fff;padding:6px';}
+const localQA=location.hostname==='127.0.0.1'&&new URLSearchParams(location.search).has('qa');
+const qaPosition=localQA?document.body.appendChild(document.createElement('output')):null;if(qaPosition){qaPosition.style.cssText='position:fixed;top:0;left:40%;z-index:200;background:#222;color:#fff;padding:6px';}
 const canvas=document.getElementById('game');
 const scene=new T.Scene();scene.background=new T.Color(0x1d302a);scene.fog=new T.FogExp2(0x1d302a,.024);
 let renderer;try{renderer=new T.WebGLRenderer({canvas,antialias:true});}catch(error){document.querySelector('#interface').textContent='This prototype needs WebGL. Please open it in a desktop browser with hardware acceleration enabled.';throw error;}
@@ -55,7 +56,7 @@ const renderQuality=new RenderQuality(devicePixelRatio);renderer.setPixelRatio(r
 const camera=new T.PerspectiveCamera(72,1,.05,180);scene.add(camera);const menuCamera=new T.PerspectiveCamera(62,1,.05,100);
 // Each mine owns its architectural lighting and atmosphere.
 const walkingGuide=new WalkingGuide(scene);
-const world=new CampWorld(scene),pickups=new Pickups(scene),mining=new Mining(),audio=new Audio();
+const world=new FoundryWorld(scene),pickups=new Pickups(scene),mining=new Mining(),audio=new Audio();
 const daylight=new Daylight(world,scene),lightBudget=new LightBudget(scene);
 const cameraHandoff=new CameraHandoff();let mode='menu',hud;const input=new Input(canvas,()=>{mining.reset();if(mode==='playing'||mode==='entering'){cameraHandoff.cancel();document.body.classList.remove('entering-game');mode='menu';hud?.menu(true);}});
 const player=new Player(camera,input,world),feedback=new Feedback(scene,camera);player.sync();
@@ -130,7 +131,7 @@ function frame(now){if(qaPosition)qaPosition.textContent=player.position.toArray
   const area=dungeon?7:inRange(player.position)?6:atDungeonGate(player.position)?8:inHunt(player.position)?5:world.area(player.position);if(area!==currentArea){currentArea=area;hud.location(area,campLevel(state));if(arrivals[area]&&!seenRegions.has(area)){seenRegions.add(area);const a=arrivals[area];regionArrival.innerHTML='<small>'+a[0]+'</small><strong>'+a[1]+'</strong><span>'+a[2]+'</span>';regionArrivalUntil=now+3500;}}
   if(campLevel(state)>lastLevel){lastLevel=campLevel(state);audio.play('upgrade');hud.toast(lastLevel===2?'PRISON LEVEL 2 / TIMBER DETAIL ACCESS GRANTED. Follow the green route.':'PRISON LEVEL '+lastLevel+' / '+(lastLevel===3?'CONTAINMENT DETAIL':'LONG ROOM')+' ACCESS GRANTED. Follow the '+(lastLevel===3?'rust-red':'brass')+' route.');hud.location(area,lastLevel);}
   if(world.refillIn>=0){hud.wayfinding(world.refillWaiting?'FRESH SEAM READY / Keep mining. Work faces refill after you leave Deepwell.':'FRESH SEAM IN '+Math.ceil(world.refillIn)+'s / Refills when Deepwell is empty.');}
-  else if(area===7)hud.wayfinding('RIGHT CLICK / GUARD · Q / SWORD OR BOW · E / FINAL SEAL');else if(area===6)hud.wayfinding('BOW QUALIFICATION / HOLD TO DRAW · RELEASE TO FIRE · LEAD THE MOVING TARGETS');else if(area===8)hud.wayfinding('F / DIFFICULTY · E / ENTER A NEW RANDOM DUNGEON · COMPLETE FOR DUNGEONEERING XP');else if(area===5)hud.wayfinding('CONTAINMENT DETAIL / Q / SWORD OR BOW · DODGE WINDUPS · WALK OUT TO BANK');else if(trainingGateNear(player.position)){const w=trainingGateNear(player.position);hud.wayfinding(w.name+' CHECKPOINT / '+(trainingAccess(state,huntState,w)?'OPEN · Follow the '+(w.key==='attack'?'rust-red':'brass')+' line':'PRISON LEVEL '+w.level+' · '+Math.min(state.mined,w.blocks)+' / '+w.blocks+' blocks'));}else if(area===10)hud.wayfinding('CONTAINMENT PASSAGE / Holding hall ahead · Return this way to bank');else if(area===11)hud.wayfinding('ARMOURY PASSAGE / Follow the brass line · Long Room at the far turn');else if(atConservatoryGate(player.position))hud.wayfinding(campLevel(state)<2?'TIMBER DETAIL CHECKPOINT / PRISON LEVEL 2 · '+Math.min(20,state.mined)+' / 20 blocks mined':'TIMBER DETAIL / OPEN · Enter the weighing house, follow the route to Saw Works');else if(atBed(player.position))hud.wayfinding(state.mined===0?'FIRST SHIFT / East passage → yard · amber line → Deepwell':'YOUR CELL / E TO REST · L / LAST SHIFT REPORT');else hud.wayfinding(false?'':area===4?'TIMBER DETAIL / Chop all three logs · Expand your allocation at the Pay Office':area===9?'TIMBER WORKS / Follow the issue route through the shed to the outdoor yard':area===0?'THE DEEPWELL / '+MINE_STAGES[state.mineLevel].name+' · E / upgrades':(state.mined>=60?'DEEPWELL / NORTH · CELL 07 / WEST · PAY OFFICE / EAST · CONTAINMENT / SOUTH · BOW RANGE / EAST GATE':'DEEPWELL / ACROSS THE YARD · CELL 07 / WEST PASSAGE · PAY OFFICE / EAST'));
+  else if(area===7)hud.wayfinding('RIGHT CLICK / GUARD · Q / SWORD OR BOW · E / FINAL SEAL');else if(area===6)hud.wayfinding('BOW QUALIFICATION / HOLD TO DRAW · RELEASE TO FIRE · LEAD THE MOVING TARGETS');else if(area===8)hud.wayfinding('F / DIFFICULTY · E / ENTER A NEW RANDOM DUNGEON · COMPLETE FOR DUNGEONEERING XP');else if(area===5)hud.wayfinding('CONTAINMENT DETAIL / Q / SWORD OR BOW · DODGE WINDUPS · WALK OUT TO BANK');else if(trainingGateNear(player.position)){const w=trainingGateNear(player.position);hud.wayfinding(w.name+' CHECKPOINT / '+(trainingAccess(state,huntState,w)?'OPEN · Follow the '+(w.key==='attack'?'rust-red':'brass')+' line':'PRISON LEVEL '+w.level+' · '+Math.min(state.mined,w.blocks)+' / '+w.blocks+' blocks'));}else if(area===10)hud.wayfinding('CONTAINMENT PASSAGE / Holding hall ahead · Return this way to bank');else if(area===11)hud.wayfinding('ARMOURY PASSAGE / Follow the brass line · Long Room at the far turn');else if(atConservatoryGate(player.position))hud.wayfinding(campLevel(state)<2?'TIMBER DETAIL CHECKPOINT / PRISON LEVEL 2 · '+Math.min(20,state.mined)+' / 20 blocks mined':'TIMBER DETAIL / OPEN · Enter the weighing house, follow the route to Saw Works');else if(atBed(player.position))hud.wayfinding(state.mined===0?'FIRST SHIFT / East passage → yard · amber line → Deepwell':'YOUR CELL / E TO REST · L / LAST SHIFT REPORT');else hud.wayfinding(area===4?'TIMBER DETAIL / Chop all three logs · Expand your allocation at the Pay Office':area===9?'TIMBER WORKS / Follow the issue route through the shed to the outdoor yard':area===0?'THE DEEPWELL / '+MINE_STAGES[state.mineLevel].name+' · E / upgrades':(state.mined>=60?'DEEPWELL / NORTH · CELL 07 / WEST · PAY OFFICE / EAST · CONTAINMENT / SOUTH · BOW RANGE / EAST GATE':'DEEPWELL / ACROSS THE YARD · CELL 07 / WEST PASSAGE · PAY OFFICE / EAST'));
   if(intake.stage<4)hud.wayfinding('');
   input.bowMode=(inRange(player.position)&&!dungeon)||(inCombat()&&combatWeapon==='bow');player.drawingBow=input.bowMode&&(input.held||input.bowHeld);
   accumulator+=dt;while(accumulator>=1/120){player.step(1/120);accumulator-=1/120;}player.render(accumulator*120);
@@ -186,4 +187,10 @@ function frame(now){if(qaPosition)qaPosition.textContent=player.position.toArray
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();menuCamera.aspect=camera.aspect;menuCamera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);feedback.resize(camera.aspect);}
 window.addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 // Read-only semantic diagnostics. No mutation API or remote control is exposed.
-Object.defineProperty(window,'deepwellDebug',{value:()=>({mode,state:structuredClone(state),blocks:world.blocks.size,pendingOre:pickups.count,grounded:player.grounded,position:player.position.toArray(),hunt:structuredClone(huntState),monsters:hunt.enemies.map(e=>({hp:e.hp,dead:e.dead,windup:e.windup,position:e.root.position.toArray()})),drawCalls:renderer.info.render.calls}),writable:false});
+if(localQA)Object.defineProperty(window,'voxelDiagnostics',{value:()=>({mode,state:structuredClone(state),blocks:world.blocks.size,pendingOre:pickups.count,grounded:player.grounded,position:player.position.toArray(),hunt:structuredClone(huntState),monsters:hunt.enemies.map(e=>({hp:e.hp,dead:e.dead,windup:e.windup,position:e.root.position.toArray()})),drawCalls:renderer.info.render.calls}),writable:false});
+
+// Isolated workbench hook: no listener or mutations on the public origin.
+if(localQA&&location.port==='4342')window.addEventListener('voxel-qa-dungeon',event=>{
+ const tier=event.detail?.difficulty;if(!Number.isInteger(tier)||tier<0||tier>2)return;
+ if(dungeon)exitDungeon(false);dungeonDifficulty=tier;mode='playing';hud.menu(false);hud.shop(false);input.fallback=true;audio.unlock();enterDungeon();
+});

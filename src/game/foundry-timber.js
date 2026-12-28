@@ -1,7 +1,8 @@
 import * as T from '../../vendor/three.module.js';
-import {TIMBER_FLOORS} from './foundry-timber-layout.js?v=92';
+import {TIMBER_FLOORS} from './foundry-timber-layout.js';
 export function buildFoundryTimber(w,{root,box,wall,roof,sign,lamp,guard,stone,iron,rust,wood,trim}){
- box(42,-3.5,-7,48,9,50,0x625e59);
+ // Keep the hidden foundation below the visible work floors to avoid z-fighting.
+ box(42,-3.52,-7,48,9,50,0x625e59);
  // The L: a long east-west saw works caps a north-south outdoor felling arm.
  for(const [a,b,c,d]of TIMBER_FLOORS)box((a+b)/2,.5,(c+d)/2,b-a,1,d-c,0x797060);
  // A lower, staffed weighing house at the yard checkpoint.
