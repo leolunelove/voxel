@@ -19,7 +19,7 @@ test('Containment introduces the nearby crawler before distant holding-cell thre
 
 test('an overdue occupied mine keeps holes and the player position; leaving safely refills once',()=>{const {w,p}=make();const s=w.state,m=w.meshes[0],key=m.userData.key,before=w.blocks.size;w.update(200,true,{x:7,y:2.65,z:16});assert.equal(w.elapsed,0);w.remove(m);p.position.set(3,1.65,-16);const position=p.position.clone(),progress=JSON.stringify(s);w.update(151,true,p.position);w.update(10,true,p.position);assert.equal(w.refillWaiting,true);assert.equal(w.blocks.has(key),false);assert.equal(w.refillEvent,undefined);assert.deepEqual(p.position,position);const next=w.meshes[0];w.remove(next);assert.equal(w.blocks.size,before-2);w.update(.1,true,{x:7,y:2.65,z:16});assert.equal(w.blocks.size,before);assert.equal(w.excavated.size,0);assert.equal(w.refillEvent,true);assert.equal(JSON.stringify(s),progress);assert.deepEqual(p.position,position);});
 
-test('live direction targets can be walked through every prison doorway and wing turn',async()=>{const {workRoute,DUTY_ROUTES}=await import('../src/game/work-route.js');const {w,p}=make();w.configure({...freshState(),mined:120});w.syncTrainingAccess({},true);w.update(2,true);const cases=[[[7,16],'cell'],[[-27,19.4],'mine'],[[3,-17],'pay'],[[17.5,22],'timber'],[[42,-12],'pay'],[[7,16],'attack'],[[25,41],'pay'],[[7,16],'archery'],[[44.5,30],'pay']];for(const [start,goal]of cases){p.position.set(start[0],w.stepHeight(...start)+1.66,start[1]);let reached=false;const end=DUTY_ROUTES[goal].at(-1);for(let n=0;n<16000;n++){if(Math.hypot(p.position.x-end[0],p.position.z-end[1])<.8){reached=true;break;}const t=workRoute(p.position,5,false,goal);const dx=t.x-p.position.x,dz=t.z-p.position.z,d=Math.hypot(dx,dz),step=Math.min(.06,d);const next=p.position.clone();next.x+=dx/d*step;next.z+=dz/d*step;next.y=w.stepHeight(next.x,next.z)+1.66;w.update(0,true,next);assert.ok(p.fits(next),goal+' blocked '+next.toArray()+' target '+JSON.stringify(t));p.position.copy(next);}assert.ok(reached,goal+' route loop '+p.position.toArray());}});
+test('live direction targets can be walked through every prison doorway and wing turn',async()=>{const {workRoute,DUTY_ROUTES}=await import('../src/game/work-route.js');const {w,p}=make();w.configure({...freshState(),mined:200});w.syncTrainingAccess({},true);w.update(2,true);const cases=[[[7,16],'cell'],[[-27,19.4],'mine'],[[3,-17],'pay'],[[17.5,22],'timber'],[[42,-12],'pay'],[[7,16],'attack'],[[25,41],'pay'],[[7,16],'archery'],[[44.5,30],'pay'],[[7,16],'dungeon'],[[3,-17],'dungeon'],[[-29.3,19.4],'dungeon'],[[25,41],'dungeon'],[[-3,40],'pay']];for(const [start,goal]of cases){p.position.set(start[0],w.stepHeight(...start)+1.66,start[1]);let reached=false;const end=DUTY_ROUTES[goal].at(-1);for(let n=0;n<16000;n++){if(Math.hypot(p.position.x-end[0],p.position.z-end[1])<.8){reached=true;break;}const t=workRoute(p.position,5,false,goal);const dx=t.x-p.position.x,dz=t.z-p.position.z,d=Math.hypot(dx,dz),step=Math.min(.06,d);const next=p.position.clone();next.x+=dx/d*step;next.z+=dz/d*step;next.y=w.stepHeight(next.x,next.z)+1.66;w.update(0,true,next);assert.ok(p.fits(next),goal+' blocked '+next.toArray()+' target '+JSON.stringify(t));p.position.copy(next);}assert.ok(reached,goal+' route loop '+p.position.toArray());}});
 
 test('forgiving intake zones cover real standing positions at both counters without crossing their walls',async()=>{const {intakeInteraction}=await import('../src/game/foundry-arrival.js');const {p}=make(0);for(const x of [0,1.5,3,4.5,5.8])for(const z of [54.5,55.8,57]){const v=new T.Vector3(x,2.66,z);assert.ok(p.fits(v),'counter front blocked '+v.toArray());assert.ok(intakeInteraction(0,v).ready);assert.ok(intakeInteraction(1,v).ready);}const {p:issued}=make(2);for(const x of [9.05,9.8,10.5])for(const z of [44.6,46.4,48.8]){const v=new T.Vector3(x,2.66,z);assert.ok(issued.fits(v),'issue approach blocked '+v.toArray());assert.ok(intakeInteraction(2,v).ready);}assert.equal(intakeInteraction(2,new T.Vector3(9.36,2.66,51.3)).ready,false);});
 
@@ -28,3 +28,41 @@ test('Reception doors have solid closed leaves, swing before a walking player re
 test('Cell 07 remains secure before assignment and opens from the inspection aisle or inside the cell',()=>{const {w,p}=make(2),d=w.doors.find(d=>d.id==='Cell 07'),threshold=new T.Vector3(-28,2.65,19.4);w.update(1,true,{x:-26,y:2.65,z:19.4});assert.equal(d.open,false);assert.equal(p.fits(threshold),false);w.setIntake(3);w.update(1,true,{x:-26,y:2.65,z:19.4});assert.ok(d.open);assert.ok(p.fits(threshold));w.update(1,true,{x:-22,y:2.65,z:19.4});assert.equal(d.open,false);w.update(1,true,{x:-30,y:2.65,z:19.4});assert.ok(d.open);assert.ok(p.fits(threshold));w.update(1,true,{x:-28,y:8,z:19.4});assert.equal(d.open,false,'roof proximity does not operate the lock');});
 
 test('dynamic blocker updates reuse their arrays and boxes while preserving physical queries',()=>{const {w}=make();const array=w.blockers;w.configure({...freshState(),mined:120});w.syncTrainingAccess({},true);w.update(.1,false,{x:7,y:2.65,z:16});const gate=w.trainingGates[0];gate.open=false;w.update(.1,false,{x:7,y:2.65,z:16});const collider=gate.collider;for(let i=0;i<30;i++)w.update(1/60,false,{x:7,y:2.65,z:16});assert.equal(w.blockers,array);assert.equal(gate.collider,collider);const ray=new T.Ray(new T.Vector3(7,2.65,16),new T.Vector3(0,0,-1));w.obstructed(ray,2);const point=w.obstructionPoint;w.obstructed(ray,3);assert.equal(w.obstructionPoint,point);});
+
+import {underblockAccess,atUnderblockSeal,entryDepth} from '../src/game/underblock-entry-rules.js';
+import {campLevel} from '../src/game/camp-rules.js';
+test('Underblock rejects a locked approach, then opens in both directions for a full stair walk',()=>{
+ const {w,p}=make(),state={...freshState(),mined:199};
+ w.configure(state);
+ const move=(key,frames)=>{
+  p.input.keys.clear();p.input.keys.add(key);
+  for(let i=0;i<frames;i++){w.update(1/120,false,p.position);p.step(1/120);}
+ };
+ p.position.set(-3,2.65,25);p.grounded=true;
+ move('KeyS',240);
+ assert.equal(campLevel(state),4);assert.equal(w.grille.open,false);
+ assert.ok(p.position.z>29&&p.position.z<30);
+ assert.equal(w.solid(-3,2,32),true);
+ state.mined++;w.configure(state);assert.equal(campLevel(state),5);
+ move('KeyS',405);
+ assert.ok(atUnderblockSeal(p.position),p.position.toArray().join());
+ assert.ok(Math.abs(p.position.y+.35)<.05);
+ assert.equal(entryDepth(p.position),1);
+ assert.equal(w.grille.open,false);
+ move('KeyW',530);
+ assert.ok(p.position.z<27&&Math.abs(p.position.y-2.65)<.05,p.position.toArray().join());
+ assert.equal(w.doorSounds.filter(s=>s==='grille-open').length,2);
+});
+test('Underblock honours earlier dungeon records only and the seal requires lower floor contact',()=>{
+ const {w}=make();
+ assert.equal(underblockAccess(w.state,{xp:900,archeryXP:900}),false);
+ for(const record of [{dungeonXP:160},{completions:1}]){
+  w.syncTrainingAccess(record);
+  w.update(0,true,{x:-3,y:2.65,z:29});
+  assert.equal(w.grille.amount,1);
+  assert.equal(w.solid(-3,0,40),false);
+ }
+ assert.equal(atUnderblockSeal({x:-3,y:2.65,z:41}),false);
+ assert.equal(atUnderblockSeal({x:9,y:2.65,z:41}),false);
+ assert.equal(entryDepth({x:9,z:41}),0);
+});

@@ -22,7 +22,7 @@ WASD moves, Shift sprints, Space jumps and mouse looks. Without pointer lock, ho
 
 Credits, inventory, equipment, skill XP, intake, stamina and shift reports save locally in this browser. Reload forfeits unbanked monster loot. Saves on localhost and the live domain are separate. Use the menu's reset control to start a new character.
 
-Keyboard and mouse desktop play is supported. Responsive menu/HUD layouts are provided; touch controls and mobile gameplay are not implemented. Dungeon generation, boss combat and bucklers are preserved and testable in the workbench; the current Foundry map has no dungeon entrance.
+Keyboard and mouse desktop play is supported. Responsive menu/HUD layouts are provided; touch controls and mobile gameplay are not implemented. At prison level 5 (200 blocks), use Tab → Underblock to reach the southwest yard gate. Descend to the Warden seal, cycle difficulty with F and enter with E. Clear every room and claim the gold exit with E. R abandons the run and forfeits its loot.
 
 ## Structure
 

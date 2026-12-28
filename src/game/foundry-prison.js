@@ -1,3 +1,4 @@
+import {buildUnderblock} from './foundry-underblock.js';
 import {buildFoundryRange} from './foundry-range.js';
 import {buildFoundryContainment} from './foundry-containment.js';
 import {buildArrivalCampus,buildCompactCells,arrivalLocal} from './arrival-campus.js';
@@ -20,11 +21,11 @@ export function buildFoundryPrison(w){
  for(const [x1,x2,z1,z2]of CAMPUS_FLOORS){if([-24,7.8,-32.5,-20].includes(x1))continue;const start=x1===12?18:x1;a.surface((start+x2)/2,.932,(z1+z2)/2,x2-start,.16,z2-z1,0xc9c1ab,'ground');}
  for(let x=-24;x<10;x++)for(let z=-36;z< -8;z++){const h=inBox(x+.5,z+.5,PIT)?terraceFloor(x+.5,z+.5):1;a.box(x+.5,(h-6)/2,z+.5,1,h+6,1,0xa8a496,'stone');}
  buildWorkCourt(w,{a,box,wall,roof,lamp,guard,sign});buildDeepwell(w,{a,box,wall,roof,lamp,guard,sign});
- buildCompactCells(w);w.trainingGates=[];buildFoundryContainment(w,{a,box,wall,roof,lamp,sign});buildFoundryRange(w,{a,box,wall,roof,lamp,sign});
+ buildCompactCells(w);buildUnderblock(w,a);w.trainingGates=[];buildFoundryContainment(w,{a,box,wall,roof,lamp,sign});buildFoundryRange(w,{a,box,wall,roof,lamp,sign});
  // Retain the existing L-shaped Timber Detail and its allocation/progression rules.
  buildFoundryTimber(w,{root,box,wall,roof,sign,lamp,guard,stone:0xc6c5b7,iron:0x435751,rust:0x88553d,wood:0x8c6745,trim:0xb2a385});
  // Contain the already unlocked timber yard without distant, oversized prison walls.
  for(const [x,z,width,depth]of [[47,18,38,.5],[66,-7,.5,50],[47,-32,38,.5]])wall(x,z,width,depth,6.5);
  w.blockers.push(...a.blockers.slice(start));w.floorMat=a.material(0xc9c1ab,'ground');w.motes=new T.InstancedMesh(w.geometry,new T.MeshBasicMaterial({visible:false}),32);w.matrix=new T.Matrix4();
- w.courtStats=batchScenery(w.scene,a.geometry,[a.dynamic,w.doorRoot,w.issuedPick,w.gate,...w.trainingGates.map(g=>g.bars),...w.intakeGates.map(g=>g.bars),w.forestRoot,w.fenceRoot,w.mineRoot]);
+ w.courtStats=batchScenery(w.scene,a.geometry,[a.dynamic,w.grille.root,w.doorRoot,w.issuedPick,w.gate,...w.trainingGates.map(g=>g.bars),...w.intakeGates.map(g=>g.bars),w.forestRoot,w.fenceRoot,w.mineRoot]);
 }

@@ -21,7 +21,7 @@ Isolated local character on port 4342; production progress was untouched.
 
 ## Boundaries
 
-Keyboard/mouse desktop play remains supported; responsive inspection is not a touch-device gameplay test. Touch controls are not implemented. The current live Foundry map has no dungeon gate; the localhost-only workbench exercises the retained dungeon system. No FPS, long-session heap or independent listening benchmark is claimed. No combat costs, yields, speeds or save schemas were rebalanced.
+Keyboard/mouse desktop play remains supported; responsive inspection is not a touch-device gameplay test. Touch controls are not implemented. Build 93 used the localhost workbench for dungeon checks. Build 94 adds the yard entrance. No FPS, long-session heap or independent listening benchmark is claimed. No combat costs, yields, speeds or save schemas were rebalanced.
 
 ## Reproduce
 

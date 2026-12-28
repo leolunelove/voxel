@@ -8,7 +8,7 @@ There is one authoritative prison: `FoundryWorld` in `src/game/foundry-world.js`
 
 World geometry and moving props share materials, cached procedural textures and instanced immutable scenery. Doors and targetable actors are excluded from static batching. Door leaf collision follows their transforms. Blocker boxes and the ray-obstruction vector are reused; invisible Foundry motes do no per-frame matrix work. The existing adaptive resolution and nearby-light budget are retained.
 
-`src/engine/feedback.js` owns viewmodel tools, cracks and impact effects; `archery.js` owns swept projectile hits. `hunt.js` owns monster AI, telegraphs, knockback, death and loot. Dungeon generation/completion/bucklers are retained. The current map deliberately exposes no dungeon gate; a localhost-only workbench hook exercises the same main-loop integration without changing public access.
+`src/engine/feedback.js` owns viewmodel tools, cracks and impact effects; `archery.js` owns swept projectile hits. `hunt.js` owns monster AI, telegraphs, knockback, death and loot. The yard grille and staircase in `foundry-underblock.js` share dimensions, clearance, floor heights and seal detection with `underblock-entry-rules.js`. The seal and the local workbench use the same generated dungeon, combat and reward logic.
 
 `src/ui/` presents state and requests mutations through callbacks. Menu/office/skill screens pause simulation and clear held inputs. Public pages have no diagnostic global or QA position output. Local diagnostic inspection is opt-in with `qa=1`, and dungeon fixture events additionally require port 4342.
 

@@ -230,3 +230,14 @@ body:has(#menu:not([hidden])) .intake-caption{display:none}
 .quiet-intake .control-strip{bottom:30px;max-width:none}
 .quiet-intake:has(.intake-caption:not([hidden])) #walking-guide{bottom:200px}
 @media(max-width:650px){.quiet-intake .control-strip{max-width:90vw;justify-content:center;gap:12px}.quiet-intake:has(.intake-caption:not([hidden])) #walking-guide{bottom:190px}}
+
+/* The lower seal replaces work directions while a run is being selected. */
+.at-seal #toast,.at-seal #prison-route,.at-seal .next-order,.at-seal .control-strip{display:none!important}
+#seal-panel{position:fixed;bottom:122px;left:50%;transform:translateX(-50%);width:min(352px,90vw);display:grid;gap:7px;padding:14px 18px;text-align:center;color:#f5e7cc;background:linear-gradient(105deg,#231f1cf7,#18191cf5);border:1px solid #926538;border-top:3px solid #e59749;box-shadow:0 5px 0 #160f0c66;pointer-events:none;font:13px/1.35 Arial,sans-serif;z-index:6}
+#seal-panel[hidden]{display:none}
+#seal-panel small{color:#eeb274;font:10px/1.4 var(--pixel);letter-spacing:1px}
+#seal-panel b{font-size:17px}#seal-panel span{color:#d6c7b4}
+#seal-panel strong{font-size:15px;color:#ffce85;border-top:1px solid #735337;padding-top:9px}
+#seal-panel kbd{display:inline-block;font:11px var(--pixel);margin:0 4px;padding:4px 6px;background:#45372b;border:1px solid #ac8154;color:#ffe1a5}
+#seal-panel b kbd{margin-left:13px}
+@media(max-width:650px),(max-height:560px){.at-seal #shift-clock,.at-seal .voxel-hotbar,.at-seal .tool-chip,.at-seal .satchel-chip,.at-seal #skill-shortcut{display:none!important}#seal-panel{bottom:16px;gap:4px;padding:9px 12px}}

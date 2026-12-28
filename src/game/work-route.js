@@ -1,3 +1,4 @@
+import {insideEntry,UNDERBLOCK} from './underblock-entry-rules.js';
 import {intakeInteraction} from './foundry-arrival.js';
 import {arrivalRoute} from './foundry-layout.js';
 import {containmentInside} from './foundry-layout.js';
@@ -23,12 +24,13 @@ const mineEntry=[[7,16,'Amber line / Deepwell'],[7,4,'Deepwell entrance'],[7,-8.
 const payEntry=[[7,16,'Return to the yard'],[7,22,'Pay Office / turn east'],[10.8,22,'Pay Office doorway'],[13,22,'Enter the Pay Office'],[17.5,22,'E / Sell at the counter']];
 export const DUTY_ROUTES={
  cell:cellEntry,mine:mineEntry,pay:payEntry,
+ dungeon:[[7,16,'Work yard'],[7,21,'Turn west / ember line'],[UNDERBLOCK.x,21,'Underblock / south wall'],[UNDERBLOCK.x,30,'Underblock / clearance 5'],[UNDERBLOCK.x,40,'Descend to the Warden seal']],
  timber:[[7,22,'Leave Pay Office approach'],[7,14,'Work yard'],[15,14,'Timber checkpoint approach'],[15,10,'Timber Detail / clearance 2'],[23.5,10,'Weighing house'],[23.5,-24,'Saw Works / turn right'],[42,-24,'Logging yard entrance'],[42,-12,'Felling yard']],
  attack:[[7,16,'Work yard'],[7,28,'Containment approach'],[14.5,28,'Containment / clearance 3'],[14.5,34,'Holding passage / turn left'],[25,34,'Holding hall approach'],[25,41,'Containment Detail']],
  archery:[[7,16,'Work yard'],[7,28,'Eastern wing approach'],[16,28,'Bow checkpoint approach'],[16,29,'Bow Qualification / clearance 4'],[32,29,'Armoury passage / turn right'],[32,36,'Long Room / turn left'],[43,36,'Range apron'],[44.5,30,'Bow Qualification / firing line']]
 };
 function exitToYard(p){
- if(p.x< -19&&p.z>5){if(p.x< -28)return {x:-26,z:19.4,name:'Leave Cell 07 through its door'};return followRoute(p,[[ -26,22,'Inspection aisle'],[-26,14,'East passage to yard'],[-7,14,'Return to yard'],[7,14,'Work yard']]);}
+ if(p.x< -19&&p.z>5){if(p.x< -26.55&&p.z>18)return {x:-26,z:19.4,name:'Leave Cell 07 through its door'};return followRoute(p,[[ -26,22,'Inspection aisle'],[-26,14,'East passage to yard'],[-7,14,'Return to yard'],[7,14,'Work yard']]);}
  if(p.x< -7&&p.z>5)return {x:-7,z:14,name:'East passage to yard'};
  if(p.x>7.5&&p.x<22&&p.z>17&&p.z<27)return followRoute(p,[[20,22,'Pay counter'],[13,22,'Pay Office doorway'],[10.8,22,'Leave the Pay Office'],[7,22,'Work yard']]);
  if(p.z<4&&p.x<19){
@@ -51,6 +53,11 @@ export function workRoute(p,stage,haul=false,destination=null){
  }
  const goal=stage===3?'cell':stage===4?(haul?'pay':'mine'):destination;
  if(!goal||!DUTY_ROUTES[goal])return null;
+ if((insideEntry(p.x,p.z)||(Math.abs(p.x-UNDERBLOCK.x)<2&&p.z>28&&p.z<30))&&goal!=='dungeon')return {x:UNDERBLOCK.x,z:27,name:'Climb to the work yard'};
+ if(goal==='dungeon'&&p.x>=-7&&p.x<=7&&p.z>=21&&p.z<30){
+  if(Math.abs(p.x-UNDERBLOCK.x)>.9)return {x:UNDERBLOCK.x,z:Math.min(p.z,27),name:'Line up with the Underblock gate'};
+  return {x:UNDERBLOCK.x,z:30,name:'Underblock / clearance 5'};
+ }
  if(p.z>37&&p.x>=7&&p.x<=11)return {x:9.36,z:27,name:'Release passage / enter yard'};
  const inCell=p.x< -7&&p.z>5,inMine=p.z<4&&p.x<19,inPay=p.x>7&&p.x<22&&p.z>17&&p.z<27;
  const own=(goal==='cell'&&inCell)||(goal==='mine'&&inMine)||(goal==='pay'&&inPay)||(goal==='timber'&&(timberInside(p)||(p.x>=10&&p.z>=6&&p.z<17)))||(goal==='attack'&&(containmentInside(p)||(p.x>=7&&p.x<=16.5&&p.z>=27&&p.z<32)))||(goal==='archery'&&(rangeInside(p)||(p.x>=7&&p.x<=18&&p.z>=27&&p.z<31)));

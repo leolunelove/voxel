@@ -1,3 +1,4 @@
+import {UNDERBLOCK} from './underblock-entry-rules.js';
 // Shared physical coordinates for architecture, collision, AI and targeting.
 export const ATTACK_OFFSET={x:6,z:16};
 export const ARCHERY_OFFSET={x:12,z:18};
@@ -11,4 +12,4 @@ export const trainingPassageAt=p=>TRAINING_WINGS.find(w=>w.passages.some(b=>with
 export const trainingFootprint=(x,z)=> (x>-3&&x<15.5&&z>15.5&&z<48)||(x>19.5&&x<51.5&&z>3&&z<33.5);
 export const trainingAccess=(state,hunt,wing)=>state.mined>=wing.blocks||(wing.key==='attack'?(hunt?.xp??0)>0:(hunt?.archeryXP??0)>0);
 export const trainingGateNear=p=>TRAINING_WINGS.find(w=>Math.abs(p.x-w.gate[0])<(w.axis==='z'?2.5:3)&&Math.abs(p.z-w.gate[1])<(w.axis==='z'?3:2.5));
-export const trainingLevel=s=>s.mined>=120?4:s.mined>=60?3:s.mined>=20?2:1;
+export const trainingLevel=s=>s.mined>=UNDERBLOCK.blocks?UNDERBLOCK.level:s.mined>=120?4:s.mined>=60?3:s.mined>=20?2:1;

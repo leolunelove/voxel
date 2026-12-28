@@ -41,3 +41,15 @@ test('abandoning a dressed run disposes label textures and removes all room geom
  assert.ok(textures.size>=d.rooms.length);d.dispose();
  assert.equal(disposedTextures,textures.size);assert.equal(disposedGeometry,geometries.size);assert.equal(scene.children.includes(d.root),false);
 });
+
+test('the extraction seal stays below sightlines and lights only after the last kill',()=>{
+ const d=new Dungeon(new T.Scene(),freshHunt(),812);
+ const p=new T.Vector3(d.exit.position.x,2.65,d.exit.position.z);
+ d.update(p);
+ assert.equal(d.exit.visible,false);
+ for(const enemy of d.combat.enemies)while(!enemy.dead)d.combat.strike(enemy,p,1000);
+ d.update(p);
+ assert.ok(d.atExit&&d.cleared&&d.exit.visible);
+ assert.ok(new T.Box3().setFromObject(d.exit).max.y<1.15);
+ d.dispose();
+});
